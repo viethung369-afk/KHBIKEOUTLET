@@ -56,6 +56,16 @@ h1{font-weight:900;font-size:clamp(1.75rem,3.6vw,4rem);line-height:1.4;margin:.2
  .san-khau{align-self:stretch;margin:20px -12px 24px}
  .online .btn{align-self:stretch;margin-top:20px;padding-block:16px}}
 @media (prefers-reduced-motion:reduce){.hien-online .btn{animation:none}.cho-online .san-khau img,.cho-online .khoi{opacity:1;transform:none;transition:none}}
+.camket{background:var(--ink);color:#fff;text-align:center;padding:64px 20px 72px}
+.camket h2{font-weight:900;font-size:clamp(1.6rem,3.6vw,2.8rem);line-height:1.5}
+.camket .ten{margin-top:8px;font-weight:700;color:#ffcb12}
+.camket .khau{font-weight:700;font-size:1.15rem;text-wrap:balance}
+.camket .khau span{white-space:nowrap}
+.camket .mota{max-width:58ch;margin:16px auto 0;color:#d4d4d8;text-wrap:pretty}
+.camket ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:24px;max-width:860px;margin:32px auto 0;text-align:left}
+.camket li{display:flex;gap:10px;padding:14px 0;border-top:1px solid #ffffff2e;font-weight:500}
+.camket li::before{content:"✓";color:#ffcb12;font-weight:900}
+@media (max-width:700px){.camket ul{grid-template-columns:1fr;max-width:340px}}
 .lienhe{text-align:center;padding:56px 5vw 72px}
 .lienhe .so{display:block;font-weight:900;font-size:clamp(2.2rem,8vw,5rem);line-height:1.5;white-space:nowrap}
 .lienhe div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
@@ -133,6 +143,13 @@ h1{font-weight:900;font-size:clamp(1.75rem,3.6vw,4rem);line-height:1.4;margin:.2
  <a class="so" href="tel:0912039007">0912 039 007</a>
  <div><a class="btn main" href="tel:0912039007">Gọi ngay</a> <a class="btn" href="https://zalo.me/0912039007" target="_blank" rel="noopener">Nhắn Zalo</a></div>
 </footer>
+<section class="camket" id="cam-ket">
+ <h2>Cam kết khách hàng</h2>
+ <p class="ten">KHBIKE OUTLET</p>
+ <p class="khau"><span>Giá tốt –</span> <span>Sản phẩm chất lượng –</span> <span>Mua sắm thông minh</span></p>
+ <p class="mota">Kênh bán hàng chuyên cung cấp các sản phẩm Outlet thuộc hệ sinh thái KHBIKE với mức giá ưu đãi, thông tin minh bạch và tình trạng sản phẩm được công khai.</p>
+ <ul><li>Giá tốt hơn thị trường</li><li>Thông tin minh bạch</li><li>Sản phẩm chọn lọc</li><li>Tiết kiệm chi phí</li><li>Đáng tin cậy</li><li>Giao hàng toàn quốc</li></ul>
+</section>
 <script>
 const ZALO="0912039007"; // số Zalo của cửa hàng
 if(ZALO)for(const id of["zalo","zalo-online"]){const z=document.getElementById(id);z.href="https://zalo.me/"+ZALO;z.target="_blank";z.rel="noopener"}
