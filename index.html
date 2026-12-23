@@ -42,6 +42,21 @@ h1{font-weight:900;font-size:clamp(1.75rem,3.6vw,4rem);line-height:1.4;margin:.2
 .online .btn{display:inline-block;margin-top:24px;background:#ffcb12;border-color:#ffcb12;color:#141416;font-size:1.1rem}
 .online .btn:hover{background:#fff;border-color:#fff}
 .online a:focus-visible{outline-color:#fff}
+.online{position:relative;isolation:isolate}
+.online::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 62%,#fff1 0 7deg,transparent 7deg 20deg);-webkit-mask-image:radial-gradient(circle at 50% 62%,#000,transparent 70%);mask-image:radial-gradient(circle at 50% 62%,#000,transparent 70%)}
+.khoi{display:inline-block;max-width:100%;padding:18px clamp(14px,4vw,56px) 24px;border:3px solid #ffcb12;border-radius:28px;background:#04154acc;box-shadow:0 0 60px #ffcb1280}
+.khoi .gia{font-size:clamp(2.5rem,10.5vw,9rem)}
+.san-khau{position:relative;max-width:1100px;margin:24px auto 0;padding-bottom:28px}
+.san-khau::before{content:"";position:absolute;left:3%;right:3%;bottom:0;height:22%;border-radius:50%;border:4px solid #ffcb12;background:radial-gradient(ellipse,#ffcb1266,#04154a 72%);box-shadow:0 0 60px #ffcb12aa}
+.san-khau img{position:relative}
+.cho-online .san-khau img{opacity:0;transform:translateX(110vw)}
+.cho-online .khoi{opacity:0;transform:translateY(60px) scale(.7)}
+.cho-online.hien-online .san-khau img{opacity:1;transform:none;transition:transform 1.2s cubic-bezier(.16,.9,.25,1.04),opacity .3s}
+.cho-online.hien-online .khoi{opacity:1;transform:none;transition:transform .7s cubic-bezier(.2,1.5,.4,1) .9s,opacity .4s .9s}
+.hien-online .btn{animation:rung 2.4s ease-in-out 1.8s infinite}
+.online .btn:hover,.online .btn:focus-visible{animation-play-state:paused}
+@keyframes rung{0%,70%,100%{transform:none}74%{transform:rotate(-4deg) scale(1.06)}78%{transform:rotate(4deg) scale(1.06)}82%{transform:rotate(-3deg)}86%{transform:rotate(3deg)}90%{transform:none}}
+@media (prefers-reduced-motion:reduce){.hien-online .btn{animation:none}.cho-online .san-khau img,.cho-online .khoi{opacity:1;transform:none;transition:none}}
 .deals{background:#0f0f12;color:#fff;padding:80px 5vw 96px;overflow:hidden}
 .deals h2{font:italic 900 clamp(1.55rem,4.6vw,4.4rem)/1.4 "Be Vietnam Pro",sans-serif;text-transform:uppercase;color:#ffcb12;text-align:center}
 .deals h2 span{display:block;font:400 1.05rem/1.6 "Be Vietnam Pro",sans-serif;text-transform:none;color:#fff}
@@ -96,9 +111,13 @@ h1{font-weight:900;font-size:clamp(1.75rem,3.6vw,4rem);line-height:1.4;margin:.2
  <button id="toggle" type="button">Tạm dừng video</button>
 </main>
 <section class="online" id="online">
+ <div class="khoi">
  <h2>Mua qua kênh online, nhận ngay ưu đãi</h2>
  <p class="gia">1.000.000<small>đ</small></p>
+ </div>
+ <div class="san-khau">
  <img src="dan-xe-online.webp" width="1774" height="887" loading="lazy" alt="Dàn xe tay ga điện PACE màu xám đậm, đỏ, xám bạc, trắng và xanh mint">
+ </div>
  <p class="ghi">Nhắn cửa hàng trước khi mua để được ghi nhận ưu đãi online.</p>
  <a class="btn" id="zalo-online" href="#lien-he">Nhận ưu đãi qua Zalo</a>
 </section>
@@ -126,6 +145,9 @@ document.getElementById("grid").innerHTML=XE.map(x=>`<article class="xe">
 document.querySelector(".bang div").textContent=XE.map(x=>`THANH LÝ TRƯNG BÀY ★ ${x.ten} ${tien(x.thanhly)} ★ ${x.kem.toUpperCase()} ★ `).join("").repeat(8);
 const xem=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add("hien");xem.unobserve(e.target)}}),{threshold:.25});
 document.querySelectorAll(".xe").forEach(e=>{e.classList.add("cho");xem.observe(e)});
+const km=document.getElementById("online");
+if("IntersectionObserver" in window){km.classList.add("cho-online");
+ new IntersectionObserver((l,o)=>{if(l[0].isIntersecting){km.classList.add("hien-online");o.disconnect()}},{threshold:.3}).observe(km)}
 const v=document.getElementById("v"),b=document.getElementById("toggle");
 v.muted=true;
 const sync=()=>b.textContent=v.paused?"Phát video":"Tạm dừng video";
