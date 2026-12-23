@@ -57,6 +57,9 @@ h1{font-weight:900;font-size:clamp(1.75rem,3.6vw,4rem);line-height:1.4;margin:.2
 .online .btn:hover,.online .btn:focus-visible{animation-play-state:paused}
 @keyframes rung{0%,70%,100%{transform:none}74%{transform:rotate(-4deg) scale(1.06)}78%{transform:rotate(4deg) scale(1.06)}82%{transform:rotate(-3deg)}86%{transform:rotate(3deg)}90%{transform:none}}
 @media (prefers-reduced-motion:reduce){.hien-online .btn{animation:none}.cho-online .san-khau img,.cho-online .khoi{opacity:1;transform:none;transition:none}}
+.lienhe{text-align:center;padding:56px 5vw 72px}
+.lienhe .so{display:block;font-weight:900;font-size:clamp(2.2rem,8vw,5rem);line-height:1.5;white-space:nowrap}
+.lienhe div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .deals{background:#0f0f12;color:#fff;padding:80px 5vw 96px;overflow:hidden}
 .deals h2{font:italic 900 clamp(1.55rem,4.6vw,4.4rem)/1.4 "Be Vietnam Pro",sans-serif;text-transform:uppercase;color:#ffcb12;text-align:center}
 .deals h2 span{display:block;font:400 1.05rem/1.6 "Be Vietnam Pro",sans-serif;text-transform:none;color:#fff}
@@ -95,7 +98,7 @@ h1{font-weight:900;font-size:clamp(1.75rem,3.6vw,4rem);line-height:1.4;margin:.2
 <main class="hero">
  <header>
   <a class="logo" href="#">KHBIKE OUTLET</a>
-  <nav aria-label="Menu chính"><a href="#online">Ưu đãi online</a><a href="#uu-dai">Xe thanh lý</a><a href="#cua-hang">Cửa hàng</a><a href="#lien-he">Liên hệ</a></nav>
+  <nav aria-label="Menu chính"><a href="#online">Ưu đãi online</a><a href="#uu-dai">Xe thanh lý</a><a href="#cua-hang">Cửa hàng</a><a href="#lien-he">Liên hệ</a><a href="tel:0912039007"><b>Hotline 0912 039 007</b></a></nav>
  </header>
  <div class="stage">
   <video id="v" src="hero.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="Xe đạp địa hình màu xám trên bục trưng bày"></video>
@@ -126,8 +129,13 @@ h1{font-weight:900;font-size:clamp(1.75rem,3.6vw,4rem);line-height:1.4;margin:.2
  <div id="grid"></div>
 </section>
 <div class="bang" aria-hidden="true"><div></div></div>
+<footer class="lienhe" id="lien-he">
+ <p>Hotline và Zalo</p>
+ <a class="so" href="tel:0912039007">0912 039 007</a>
+ <div><a class="btn main" href="tel:0912039007">Gọi ngay</a> <a class="btn" href="https://zalo.me/0912039007" target="_blank" rel="noopener">Nhắn Zalo</a></div>
+</footer>
 <script>
-const ZALO=""; // điền số Zalo của cửa hàng, ví dụ "09xxxxxxxx"
+const ZALO="0912039007"; // số Zalo của cửa hàng
 if(ZALO)for(const id of["zalo","zalo-online"]){const z=document.getElementById(id);z.href="https://zalo.me/"+ZALO;z.target="_blank";z.rel="noopener"}
 // DANH SÁCH XE: thêm xe mới bằng cách chép một khối {...}. Giá ghi bằng số.
 const XE=[
