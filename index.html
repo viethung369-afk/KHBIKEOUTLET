@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KHBIKE Outlet</title>
+<meta name="claude:search" content="Trang hero KHBIKE Outlet: video xe đạp địa hình trong studio trắng xám, tiêu đề giá outlet và nút xem xe, tư vấn Zalo.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dcdbe1;--ink:#1c1d1f;--accent:#b84a08;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero{position:relative;min-height:100%;overflow:hidden;isolation:isolate}
+header{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding:22px 5vw;position:relative;z-index:2}
+.logo{font-weight:700;font-size:1.25rem;line-height:1.5}
+nav{display:flex;flex-wrap:wrap;gap:8px 30px;font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--accent)}
+.stage{position:absolute;right:0;bottom:0;width:min(84vw,177.8vh);aspect-ratio:16/9;z-index:-1;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%),linear-gradient(transparent,#000 16%);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent,#000 18%),linear-gradient(transparent,#000 16%);mask-composite:intersect}
+video{display:block;width:100%;height:100%;object-fit:cover}
+.copy{padding:clamp(32px,12vh,140px) 5vw 40px;width:min(42vw,620px)}
+h1{font-weight:900;font-size:clamp(1.75rem,3.6vw,4rem);line-height:1.4;margin:.25em 0 .35em;letter-spacing:-.01em;text-wrap:balance}h1 span{display:block;white-space:nowrap}h1 span+span{padding-left:1.1em}
+.desc{max-width:36ch;font-size:1.1rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{padding:14px 26px;border-radius:999px;font-weight:700;border:1.5px solid var(--ink);line-height:1.5;transition:background .2s,color .2s}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.main:hover{background:#933a05}
+.btn:not(.main):hover{background:var(--ink);color:#fff}
+#toggle{position:absolute;right:16px;bottom:16px;z-index:2;font:500 .8rem/1.5 inherit;font-family:inherit;background:#fffc;color:var(--ink);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.copy>*{animation:in .9s ease both}
+.copy>:nth-child(2){animation-delay:.18s}.copy>:nth-child(3){animation-delay:.36s}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@media (max-width:860px),(max-aspect-ratio:1/1){
+ .hero{display:flex;flex-direction:column}
+ header{padding:16px 20px}
+ nav{width:100%;justify-content:space-between;gap:8px 12px}
+ .stage{position:relative;order:0;z-index:0;width:100%;max-width:600px;margin:0 auto;aspect-ratio:4/5;overflow:hidden;
+  -webkit-mask-image:none;mask-image:none}
+ /* giữ trọn hai bánh: khung nhìn thấy 21%–92% bề ngang video */
+ video{position:absolute;width:140%;height:auto;aspect-ratio:16/9;left:-29%;top:50%;transform:translateY(-50%);
+  -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+ .copy{width:100%;max-width:600px;margin:0 auto;padding:8px 20px 64px}
+}
+@media (prefers-reduced-motion:reduce){.copy>*{animation:none}.btn{transition:none}}
+</style></head><body>
+<main class="hero">
+ <header>
+  <a class="logo" href="#">KHBIKE OUTLET</a>
+  <nav aria-label="Menu chính"><a href="#uu-dai">Ưu đãi</a><a href="#cua-hang">Cửa hàng</a><a href="#lien-he">Liên hệ</a></nav>
+ </header>
+ <div class="stage">
+  <video id="v" src="hero.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="Xe đạp địa hình màu xám trên bục trưng bày"></video>
+ </div>
+ <section class="copy">
+  <h1><span>MUA XE GIÁ TỐT</span> <span>TIẾT KIỆM TỐI ĐA</span></h1>
+  <p class="desc">Kênh mua sắm các sản phẩm Outlet thuộc hệ sinh thái KHBIKE.</p>
+  <div class="actions">
+   <a class="btn main" href="#uu-dai">Xem xe đang giảm</a>
+   <a class="btn" id="zalo" href="#lien-he">Tư vấn qua Zalo</a>
+  </div>
+ </section>
+ <button id="toggle" type="button">Tạm dừng video</button>
+</main>
+<script>
+const ZALO=""; // điền số Zalo của cửa hàng, ví dụ "09xxxxxxxx"
+if(ZALO){const z=document.getElementById("zalo");z.href="https://zalo.me/"+ZALO;z.target="_blank";z.rel="noopener"}
+const v=document.getElementById("v"),b=document.getElementById("toggle");
+v.muted=true;
+const sync=()=>b.textContent=v.paused?"Phát video":"Tạm dừng video";
+v.onplay=v.onpause=sync;
+b.onclick=()=>v.paused?v.play():v.pause();
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause()}
+sync();
+</script>
+</body></html>
