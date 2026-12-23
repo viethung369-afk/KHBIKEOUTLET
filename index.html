@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KHBIKE Outlet</title>
 <meta name="claude:search" content="Trang hero KHBIKE Outlet: video xe đạp địa hình trong studio trắng xám, tiêu đề giá outlet và nút xem xe, tư vấn Zalo.">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,700;0,900;1,900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#dcdbe1;--ink:#1c1d1f;--accent:#b84a08;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0}
@@ -33,22 +33,29 @@ h1{font-weight:900;font-size:clamp(1.75rem,3.6vw,4rem);line-height:1.4;margin:.2
 .copy>*{animation:in .9s ease both}
 .copy>:nth-child(2){animation-delay:.18s}.copy>:nth-child(3){animation-delay:.36s}
 @keyframes in{from{opacity:0;transform:translateY(12px)}}
-.deals{padding:72px 5vw 96px;background:#eeedf1;scroll-margin-top:0}
-.deals h2{font-size:clamp(1.6rem,3vw,2.6rem);font-weight:900;line-height:1.45}
-.xe{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;align-items:center;margin-top:32px;background:#fff;border-radius:24px;padding:clamp(20px,4vw,56px)}
-.xe+.xe{margin-top:28px}
-.buc{position:relative;padding-bottom:36px}
-.buc::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:74px;border-radius:50%;background:linear-gradient(#f4f4f6,#d5d4da);box-shadow:0 8px 0 #c9c8cf}
-.buc img{position:relative;z-index:1;display:block;width:100%;height:auto}
-.xe h3{font-size:clamp(2rem,3.6vw,3.2rem);font-weight:900;line-height:1.4}
-.nhan{display:inline-block;background:#ffcb12;font-weight:900;padding:4px 14px;border-radius:6px;margin:8px 0}
-.cu{margin-top:22px}.cu s{font-weight:700;font-size:1.3rem;text-decoration-color:#c30f16}
-.moi{background:#c30f16;color:#fff;border-radius:14px;padding:16px 22px;margin:10px 0 16px}
-.moi b{display:block;color:#ffe04a;font-size:clamp(2rem,3.8vw,3.4rem);font-weight:900;line-height:1.4}
-.moi strong{display:block}
-.xe .btn{display:inline-block;margin-top:18px}
+.deals{background:#0f0f12;color:#fff;padding:80px 5vw 96px;overflow:hidden}
+.deals h2{font:italic 900 clamp(1.55rem,4.6vw,4.4rem)/1.4 "Be Vietnam Pro",sans-serif;text-transform:uppercase;color:#ffcb12;text-align:center}
+.deals h2 span{display:block;font:400 1.05rem/1.6 "Be Vietnam Pro",sans-serif;text-transform:none;color:#fff}
+.xe{position:relative;max-width:1100px;margin:40px auto 0;text-align:center}
+.ten-lon{font:italic 900 clamp(3.6rem,15vw,13rem)/1.3 "Be Vietnam Pro",sans-serif;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:2px #ffcb1270}
+.san{position:relative;margin:-9% auto 0;max-width:760px;padding-bottom:56px;background:radial-gradient(ellipse at 50% 55%,#fff5 0,#fff1 35%,transparent 68%)}
+.san::after{content:"";position:absolute;left:2%;right:2%;bottom:14px;height:96px;border-radius:50%;background:linear-gradient(#3a3a42,#1c1c21);border:3px solid #ffcb12;box-shadow:0 0 50px #ffcb1299}
+.san img{position:relative;z-index:1;display:block;width:100%;height:auto;filter:drop-shadow(0 0 2px #fff9) drop-shadow(0 20px 18px #000c)}
+.tin{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center;margin-top:32px;text-align:left}
+.tin h3{font-size:2rem;font-weight:900;line-height:1.5}
+.nhan{display:inline-block;background:#ffcb12;color:#141416;font-weight:900;padding:4px 14px;border-radius:6px}
+.moi{background:#d01219;border-radius:18px;padding:14px 30px;text-align:center;transform:rotate(-2deg)}
+.moi b{display:block;color:#ffe04a;font:italic 900 clamp(2.3rem,4vw,3.8rem)/1.35 "Be Vietnam Pro",sans-serif;white-space:nowrap}
+.tin .btn{justify-self:end;margin:0;border-color:#ffcb12;background:#ffcb12;color:#141416;font-size:1.1rem}
+.tin .btn:hover{background:#fff}
+.cho .san img{opacity:0;transform:translateX(30%)}.cho .san img,.cho .moi{transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.cho .moi{opacity:0;transform:scale(1.6) rotate(-8deg)}
+.hien .san img{opacity:1;transform:none}.hien .moi{opacity:1;transform:rotate(-2deg);transition-delay:.45s}
+.bang{background:#ffcb12;color:#141416;overflow:hidden;white-space:nowrap;font:italic 900 1.3rem/2.8 "Be Vietnam Pro",sans-serif}
+.bang div{display:inline-block;animation:chay 30s linear infinite}
+@keyframes chay{to{transform:translateX(-50%)}}
 @media (max-width:860px),(max-aspect-ratio:1/1){
- .xe{grid-template-columns:1fr}
+ .tin{grid-template-columns:1fr;text-align:center;justify-items:center}.tin .btn{justify-self:center}
  .hero{display:flex;flex-direction:column}
  header{padding:16px 20px}
  nav{width:100%;justify-content:space-between;gap:8px 12px}
@@ -59,7 +66,7 @@ h1{font-weight:900;font-size:clamp(1.75rem,3.6vw,4rem);line-height:1.4;margin:.2
   -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
  .copy{width:100%;max-width:600px;margin:0 auto;padding:8px 20px 64px}
 }
-@media (prefers-reduced-motion:reduce){.copy>*{animation:none}.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){.copy>*,.bang div{animation:none}.cho .san img,.cho .moi{opacity:1;transform:none;transition:none}.btn{transition:none}}
 </style></head><body>
 <main class="hero">
  <header>
@@ -80,9 +87,10 @@ h1{font-weight:900;font-size:clamp(1.75rem,3.6vw,4rem);line-height:1.4;margin:.2
  <button id="toggle" type="button">Tạm dừng video</button>
 </main>
 <section class="deals" id="uu-dai">
- <h2>Xe thanh lý bỏ mẫu</h2>
+ <h2>Thanh lý trưng bày<span>Số lượng ít, mỗi mẫu một sân khấu riêng</span></h2>
  <div id="grid"></div>
 </section>
+<div class="bang" aria-hidden="true"><div></div></div>
 <script>
 const ZALO=""; // điền số Zalo của cửa hàng, ví dụ "09xxxxxxxx"
 if(ZALO){const z=document.getElementById("zalo");z.href="https://zalo.me/"+ZALO;z.target="_blank";z.rel="noopener"}
@@ -92,15 +100,16 @@ const XE=[
 ];
 const tien=n=>n.toLocaleString("vi-VN")+"đ";
 document.getElementById("grid").innerHTML=XE.map(x=>`<article class="xe">
- <div class="buc"><img src="${x.anh}" alt="${x.ten}" loading="lazy"></div>
- <div>
-  <h3>${x.ten}</h3>
-  <p class="nhan">${x.nhan}</p><p>${x.ghichu}</p>
-  <p class="cu">Giá xuất hoá đơn: <s>${tien(x.hoadon)}</s></p>
-  <p class="moi">Giá thanh lý <b>${tien(x.thanhly)}</b><strong>${x.kem}</strong></p>
-  <p>${x.pin}</p>
-  <a class="btn main" href="${ZALO?"https://zalo.me/"+ZALO:"#lien-he"}">Hỏi xe này</a>
+ <p class="ten-lon" aria-hidden="true">${x.ten.replace("VinFast ","")}</p>
+ <div class="san"><img src="${x.anh}" alt="${x.ten}"></div>
+ <div class="tin">
+  <div><p class="nhan">${x.nhan}</p><h3>${x.ten}</h3><p>${x.pin}. ${x.ghichu}.</p></div>
+  <div class="moi"><p>Giá xuất hoá đơn <s>${tien(x.hoadon)}</s></p><b>${tien(x.thanhly)}</b><p><strong>${x.kem}</strong></p></div>
+  <a class="btn main" href="${ZALO?"https://zalo.me/"+ZALO:"#lien-he"}">Giữ xe này</a>
  </div></article>`).join("");
+document.querySelector(".bang div").textContent=XE.map(x=>`THANH LÝ TRƯNG BÀY ★ ${x.ten} ${tien(x.thanhly)} ★ ${x.kem.toUpperCase()} ★ `).join("").repeat(8);
+const xem=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add("hien");xem.unobserve(e.target)}}),{threshold:.25});
+document.querySelectorAll(".xe").forEach(e=>{e.classList.add("cho");xem.observe(e)});
 const v=document.getElementById("v"),b=document.getElementById("toggle");
 v.muted=true;
 const sync=()=>b.textContent=v.paused?"Phát video":"Tạm dừng video";
