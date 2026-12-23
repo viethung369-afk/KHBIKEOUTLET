@@ -33,6 +33,15 @@ h1{font-weight:900;font-size:clamp(1.75rem,3.6vw,4rem);line-height:1.4;margin:.2
 .copy>*{animation:in .9s ease both}
 .copy>:nth-child(2){animation-delay:.18s}.copy>:nth-child(3){animation-delay:.36s}
 @keyframes in{from{opacity:0;transform:translateY(12px)}}
+.online{background:radial-gradient(ellipse at 50% 68%,#2f6bff 0,#0d3fc4 42%,#072374 100%);color:#fff;text-align:center;padding:72px 5vw 80px;overflow:hidden}
+.online h2{font-size:clamp(1.3rem,2.6vw,2.2rem);font-weight:700;line-height:1.5}
+.gia{font:italic 900 clamp(2.7rem,11.5vw,10rem)/1.35 "Be Vietnam Pro",sans-serif;color:#ffcb12;white-space:nowrap;text-shadow:0 6px 0 #04154a}
+.gia small{font-size:.5em}
+.online img{display:block;width:100%;max-width:1040px;height:auto;margin:4px auto 0;filter:drop-shadow(0 22px 18px #000a)}
+.online p.ghi{margin:24px auto 0;max-width:44ch;font-size:1.1rem}
+.online .btn{display:inline-block;margin-top:24px;background:#ffcb12;border-color:#ffcb12;color:#141416;font-size:1.1rem}
+.online .btn:hover{background:#fff;border-color:#fff}
+.online a:focus-visible{outline-color:#fff}
 .deals{background:#0f0f12;color:#fff;padding:80px 5vw 96px;overflow:hidden}
 .deals h2{font:italic 900 clamp(1.55rem,4.6vw,4.4rem)/1.4 "Be Vietnam Pro",sans-serif;text-transform:uppercase;color:#ffcb12;text-align:center}
 .deals h2 span{display:block;font:400 1.05rem/1.6 "Be Vietnam Pro",sans-serif;text-transform:none;color:#fff}
@@ -71,7 +80,7 @@ h1{font-weight:900;font-size:clamp(1.75rem,3.6vw,4rem);line-height:1.4;margin:.2
 <main class="hero">
  <header>
   <a class="logo" href="#">KHBIKE OUTLET</a>
-  <nav aria-label="Menu chính"><a href="#uu-dai">Ưu đãi</a><a href="#cua-hang">Cửa hàng</a><a href="#lien-he">Liên hệ</a></nav>
+  <nav aria-label="Menu chính"><a href="#online">Ưu đãi online</a><a href="#uu-dai">Xe thanh lý</a><a href="#cua-hang">Cửa hàng</a><a href="#lien-he">Liên hệ</a></nav>
  </header>
  <div class="stage">
   <video id="v" src="hero.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="Xe đạp địa hình màu xám trên bục trưng bày"></video>
@@ -86,6 +95,13 @@ h1{font-weight:900;font-size:clamp(1.75rem,3.6vw,4rem);line-height:1.4;margin:.2
  </section>
  <button id="toggle" type="button">Tạm dừng video</button>
 </main>
+<section class="online" id="online">
+ <h2>Mua qua kênh online, nhận ngay ưu đãi</h2>
+ <p class="gia">1.000.000<small>đ</small></p>
+ <img src="dan-xe-online.webp" width="1774" height="887" loading="lazy" alt="Dàn xe tay ga điện PACE màu xám đậm, đỏ, xám bạc, trắng và xanh mint">
+ <p class="ghi">Nhắn cửa hàng trước khi mua để được ghi nhận ưu đãi online.</p>
+ <a class="btn" id="zalo-online" href="#lien-he">Nhận ưu đãi qua Zalo</a>
+</section>
 <section class="deals" id="uu-dai">
  <h2>Thanh lý trưng bày<span>Số lượng ít, duy nhất một sản phẩm tồn kho</span></h2>
  <div id="grid"></div>
@@ -93,7 +109,7 @@ h1{font-weight:900;font-size:clamp(1.75rem,3.6vw,4rem);line-height:1.4;margin:.2
 <div class="bang" aria-hidden="true"><div></div></div>
 <script>
 const ZALO=""; // điền số Zalo của cửa hàng, ví dụ "09xxxxxxxx"
-if(ZALO){const z=document.getElementById("zalo");z.href="https://zalo.me/"+ZALO;z.target="_blank";z.rel="noopener"}
+if(ZALO)for(const id of["zalo","zalo-online"]){const z=document.getElementById(id);z.href="https://zalo.me/"+ZALO;z.target="_blank";z.rel="noopener"}
 // DANH SÁCH XE: thêm xe mới bằng cách chép một khối {...}. Giá ghi bằng số.
 const XE=[
  {ten:"VinFast Klara S",anh:"klara-s.webp",nhan:"Hàng bỏ mẫu",ghichu:"Thanh lý số lượng giới hạn",hoadon:39900000,thanhly:15000000,pin:"Sử dụng pin B2",kem:"Giá chưa kèm pin"}
