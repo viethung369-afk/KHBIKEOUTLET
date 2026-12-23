@@ -33,7 +33,22 @@ h1{font-weight:900;font-size:clamp(1.75rem,3.6vw,4rem);line-height:1.4;margin:.2
 .copy>*{animation:in .9s ease both}
 .copy>:nth-child(2){animation-delay:.18s}.copy>:nth-child(3){animation-delay:.36s}
 @keyframes in{from{opacity:0;transform:translateY(12px)}}
+.deals{padding:72px 5vw 96px;background:#eeedf1;scroll-margin-top:0}
+.deals h2{font-size:clamp(1.6rem,3vw,2.6rem);font-weight:900;line-height:1.45}
+.xe{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;align-items:center;margin-top:32px;background:#fff;border-radius:24px;padding:clamp(20px,4vw,56px)}
+.xe+.xe{margin-top:28px}
+.buc{position:relative;padding-bottom:36px}
+.buc::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:74px;border-radius:50%;background:linear-gradient(#f4f4f6,#d5d4da);box-shadow:0 8px 0 #c9c8cf}
+.buc img{position:relative;z-index:1;display:block;width:100%;height:auto}
+.xe h3{font-size:clamp(2rem,3.6vw,3.2rem);font-weight:900;line-height:1.4}
+.nhan{display:inline-block;background:#ffcb12;font-weight:900;padding:4px 14px;border-radius:6px;margin:8px 0}
+.cu{margin-top:22px}.cu s{font-weight:700;font-size:1.3rem;text-decoration-color:#c30f16}
+.moi{background:#c30f16;color:#fff;border-radius:14px;padding:16px 22px;margin:10px 0 16px}
+.moi b{display:block;color:#ffe04a;font-size:clamp(2rem,3.8vw,3.4rem);font-weight:900;line-height:1.4}
+.moi strong{display:block}
+.xe .btn{display:inline-block;margin-top:18px}
 @media (max-width:860px),(max-aspect-ratio:1/1){
+ .xe{grid-template-columns:1fr}
  .hero{display:flex;flex-direction:column}
  header{padding:16px 20px}
  nav{width:100%;justify-content:space-between;gap:8px 12px}
@@ -64,9 +79,28 @@ h1{font-weight:900;font-size:clamp(1.75rem,3.6vw,4rem);line-height:1.4;margin:.2
  </section>
  <button id="toggle" type="button">Tạm dừng video</button>
 </main>
+<section class="deals" id="uu-dai">
+ <h2>Xe thanh lý bỏ mẫu</h2>
+ <div id="grid"></div>
+</section>
 <script>
 const ZALO=""; // điền số Zalo của cửa hàng, ví dụ "09xxxxxxxx"
 if(ZALO){const z=document.getElementById("zalo");z.href="https://zalo.me/"+ZALO;z.target="_blank";z.rel="noopener"}
+// DANH SÁCH XE: thêm xe mới bằng cách chép một khối {...}. Giá ghi bằng số.
+const XE=[
+ {ten:"VinFast Klara S",anh:"klara-s.webp",nhan:"Hàng bỏ mẫu",ghichu:"Thanh lý số lượng giới hạn",hoadon:39900000,thanhly:15000000,pin:"Sử dụng pin B2",kem:"Giá chưa kèm pin"}
+];
+const tien=n=>n.toLocaleString("vi-VN")+"đ";
+document.getElementById("grid").innerHTML=XE.map(x=>`<article class="xe">
+ <div class="buc"><img src="${x.anh}" alt="${x.ten}" loading="lazy"></div>
+ <div>
+  <h3>${x.ten}</h3>
+  <p class="nhan">${x.nhan}</p><p>${x.ghichu}</p>
+  <p class="cu">Giá xuất hoá đơn: <s>${tien(x.hoadon)}</s></p>
+  <p class="moi">Giá thanh lý <b>${tien(x.thanhly)}</b><strong>${x.kem}</strong></p>
+  <p>${x.pin}</p>
+  <a class="btn main" href="${ZALO?"https://zalo.me/"+ZALO:"#lien-he"}">Hỏi xe này</a>
+ </div></article>`).join("");
 const v=document.getElementById("v"),b=document.getElementById("toggle");
 v.muted=true;
 const sync=()=>b.textContent=v.paused?"Phát video":"Tạm dừng video";
